@@ -1,0 +1,377 @@
+{
+  "sent": [
+    {
+      "batch": "nov05",
+      "company": "Valor Coffee",
+      "email": "wholesale@valor.coffee",
+      "status": "success",
+      "resend_id": "01a284d0-770e-72a9-ae91-d3e440d8f401"
+    },
+    {
+      "batch": "nov05",
+      "company": "Unit 2 Fitness",
+      "email": "info@unit2fitness.com",
+      "status": "success",
+      "resend_id": "01a284d0-7d5f-7849-a17b-26ef5bc8aa44"
+    },
+    {
+      "batch": "nov05",
+      "company": "Alliance BJJ Atlanta",
+      "email": "alliancebjjhq@gmail.com",
+      "status": "success",
+      "resend_id": "01a284d0-83ab-7310-9416-7b7af9a55870"
+    },
+    {
+      "batch": "nov18",
+      "company": "Three Taverns Brewery",
+      "email": "info@threetavernsbrewery.com",
+      "status": "success",
+      "resend_id": "01a284d0-89ef-7c90-9e2d-0c65ece3d68d"
+    },
+    {
+      "batch": "nov29",
+      "company": "Switchyards",
+      "email": "hey@switchyards.com",
+      "status": "success",
+      "resend_id": "01a284d0-902f-715c-bbf7-a2d94ccb1fd2"
+    },
+    {
+      "batch": "nov29",
+      "company": "FullStory",
+      "email": "support@fullstory.com",
+      "status": "success",
+      "resend_id": "01a284d0-9667-7142-9d9c-35371cee4d37"
+    },
+    {
+      "batch": "nov29",
+      "company": "Flock Safety",
+      "email": "support@flocksafety.com",
+      "status": "success",
+      "resend_id": "01a284d0-9cb5-7cb2-af3a-4fb581ecc1a1"
+    },
+    {
+      "batch": "nov29",
+      "company": "Greenlight",
+      "email": "support@greenlight.com",
+      "status": "success",
+      "resend_id": "01a284d0-a30a-7253-ab94-0ac26d110d77"
+    },
+    {
+      "batch": "nov29",
+      "company": "ParkMobile",
+      "email": "help@parkmobile.io",
+      "status": "success",
+      "resend_id": "01a284d0-a95e-75ba-8ff3-098a60ab3cf4"
+    },
+    {
+      "batch": "dec03",
+      "company": "ALTA Tennis (Atlanta Lawn Tennis Association)",
+      "email": "eventsvp@altatennis.org",
+      "status": "success",
+      "resend_id": "01a284d0-af9f-75e4-b826-76e24e38fa84"
+    },
+    {
+      "batch": "dec03",
+      "company": "USTA Atlanta",
+      "email": "maegan@ustaatlanta.com",
+      "status": "success",
+      "resend_id": "01a284d0-b61d-7037-af78-68ee7b57edd9"
+    },
+    {
+      "batch": "dec03",
+      "company": "Windward Lake Club (Racket Social Club)",
+      "email": "windward@racketsocialclub.us",
+      "status": "success",
+      "resend_id": "01a284d0-bc7f-795b-889d-a8ec634a37ef"
+    },
+    {
+      "batch": "dec03",
+      "company": "Universal Tennis Academy (UTA)",
+      "email": "davidstolle@utatennis.com",
+      "status": "success",
+      "resend_id": "01a284d0-c2c5-7578-88e2-66e0ab35bb8b"
+    },
+    {
+      "batch": "dec03",
+      "company": "ACE Pickleball Club Roswell",
+      "email": "roswellga@acepickleballclub.com",
+      "status": "success",
+      "resend_id": "01a284d0-c90e-74fb-b643-7ac54512feb3"
+    },
+    {
+      "batch": "dec05",
+      "company": "Hebron Church",
+      "email": "info@hebronchurch.org",
+      "status": "success",
+      "resend_id": "01a284d0-cf5d-7a87-b493-7570729b3882"
+    },
+    {
+      "batch": "dec05",
+      "company": "Cross Pointe Church",
+      "email": "contactus@crosspointechurch.com",
+      "status": "success",
+      "resend_id": "01a284d0-d59c-782c-8d8d-eb7c7fb57e23"
+    },
+    {
+      "batch": "dec05",
+      "company": "Hamilton Mill United Methodist Church",
+      "email": "info@hmumc.org",
+      "status": "success",
+      "resend_id": "01a284d0-dbe1-72ce-afcf-f6262d36bdf8"
+    },
+    {
+      "batch": "dec05",
+      "company": "Victory Church",
+      "email": "jlegons@victoryatl.com",
+      "status": "success",
+      "resend_id": "01a284d0-e225-744b-a54c-ff2dd7c09d00"
+    },
+    {
+      "batch": "dec06",
+      "company": "CrossFit Terminus",
+      "email": "info@crossfitterminus.com",
+      "status": "success",
+      "resend_id": "01a284d0-e874-7912-8422-2331c8072c60"
+    },
+    {
+      "batch": "dec06",
+      "company": "CrossFit Rx",
+      "email": "info@crossfitrx.com",
+      "status": "success",
+      "resend_id": "01a284d0-eebb-73f1-8ce9-78ed6e654cea"
+    },
+    {
+      "batch": "dec06",
+      "company": "Atlanta Barbell",
+      "email": "atlantabarbell@gmail.com",
+      "status": "success",
+      "resend_id": "01a284d0-f583-72d6-87db-79520d3b67ef"
+    },
+    {
+      "batch": "dec06",
+      "company": "1858 Athletic Club (CrossFit Alpharetta)",
+      "email": "info@1858ac.com",
+      "status": "success",
+      "resend_id": "01a284d0-fbc9-71ca-a56f-8d9480c24771"
+    },
+    {
+      "batch": "dec06",
+      "company": "CrossFit South Cobb",
+      "email": "athletes@crossfitsouthcobb.com",
+      "status": "success",
+      "resend_id": "01a284d1-0214-7b43-a5ab-763ee59d049e"
+    },
+    {
+      "batch": "dec12",
+      "company": "Odyssey Jiu-Jitsu",
+      "email": "info@odysseybjj.com",
+      "status": "success",
+      "resend_id": "01a284d1-0859-7c02-adec-05590d4fa2f4"
+    },
+    {
+      "batch": "dec12",
+      "company": "Pepper Boxing",
+      "email": "info-buckhead@pepperboxing.com",
+      "status": "success",
+      "resend_id": "01a284d1-0e9c-7738-97db-3411c42df0a8"
+    },
+    {
+      "batch": "dec12",
+      "company": "Apex Jiu-Jitsu Atlanta",
+      "email": "info@apexbjjatlanta.com",
+      "status": "success",
+      "resend_id": "01a284d1-14e4-7c40-a396-ac1e773a1cbc"
+    },
+    {
+      "batch": "dec12",
+      "company": "Karnath Taekwondo Academy",
+      "email": "karnathtkd@gmail.com",
+      "status": "success",
+      "resend_id": "01a284d1-1b60-7df1-bc47-a7f0ded4d2d2"
+    },
+    {
+      "batch": "dec12",
+      "company": "Tribe Brazilian Jiu-Jitsu",
+      "email": "tribeinfo@atlbjj.com",
+      "status": "success",
+      "resend_id": "01a284d1-21a8-792d-82cc-b8a5ad2341c8"
+    },
+    {
+      "batch": "dec14",
+      "company": "Precision Fenceworks",
+      "email": "info@precisionfenceworks.com",
+      "status": "success",
+      "resend_id": "01a284d1-2803-77af-9195-5d3045ab5e5a"
+    },
+    {
+      "batch": "dec14",
+      "company": "Fence Workshop",
+      "email": "atlanta@fenceworkshop.com",
+      "status": "success",
+      "resend_id": "01a284d1-2e46-7abd-a6b2-b50cac39dcbd"
+    },
+    {
+      "batch": "dec14",
+      "company": "Chamblee Fence Company",
+      "email": "CustomerCare@chambleefence.com",
+      "status": "success",
+      "resend_id": "01a284d1-3489-722f-9af7-45bac6cb93ed"
+    },
+    {
+      "batch": "dec14",
+      "company": "Atlanta Concrete Solutions",
+      "email": "info@atlantaconcretesolutions.com",
+      "status": "success",
+      "resend_id": "01a284d1-3ad5-77c4-8489-8a08b27d3696"
+    },
+    {
+      "batch": "dec14",
+      "company": "Able Concrete Of Georgia",
+      "email": "ableconcreterepair@gmail.com",
+      "status": "success",
+      "resend_id": "01a284d1-4131-72a0-ac7e-57050d818cbb"
+    },
+    {
+      "batch": "dec15",
+      "company": "Swanky Paws Pet Spa",
+      "email": "receptionist@swankypaws.com",
+      "status": "success",
+      "resend_id": "01a284d1-477a-7211-a9ee-f1b3ee782c78"
+    },
+    {
+      "batch": "dec15",
+      "company": "Dog Mountain Pet Resort & Spa",
+      "email": "contactus@dogmountainpetresort.com",
+      "status": "success",
+      "resend_id": "01a284d1-4dc0-7cef-94a9-f63deeb4eced"
+    },
+    {
+      "batch": "dec15",
+      "company": "Off The Chain K9 Academy",
+      "email": "info@offthechaink9.com",
+      "status": "success",
+      "resend_id": "01a284d1-5407-7417-84b9-d4bce3505724"
+    },
+    {
+      "batch": "dec15",
+      "company": "Doguroo",
+      "email": "info@doguroo.com",
+      "status": "success",
+      "resend_id": "01a284d1-5a47-73af-b316-163fb2de0a81"
+    },
+    {
+      "batch": "dec15",
+      "company": "Bark ATL",
+      "email": "info@barkatl.com",
+      "status": "success",
+      "resend_id": "01a284d1-6095-7a5f-bfad-b4afb63f9b06"
+    },
+    {
+      "batch": "dec16",
+      "company": "Aaron Overhead Doors",
+      "email": "sales@aaronoverheaddoors.com",
+      "status": "success",
+      "resend_id": "01a284d1-66ef-74c6-b461-55900e2d87bb"
+    },
+    {
+      "batch": "dec16",
+      "company": "All Four Seasons Garage Doors",
+      "email": "info@all4seasonsgarages.com",
+      "status": "success",
+      "resend_id": "01a284d1-6d2f-7713-931b-7d60ff62a9d7"
+    },
+    {
+      "batch": "dec16",
+      "company": "North Georgia Replacement Windows",
+      "email": "info@ngwindows.com",
+      "status": "success",
+      "resend_id": "01a284d1-7376-7c5e-8903-8e2c627df424"
+    },
+    {
+      "batch": "dec16",
+      "company": "Siding Depot",
+      "email": "office@sidingdepot.com",
+      "status": "success",
+      "resend_id": "01a284d1-79c4-737c-bd92-62505f1e5eec"
+    },
+    {
+      "batch": "dec16",
+      "company": "M&M Home Exteriors",
+      "email": "info@sidingatlanta.com",
+      "status": "success",
+      "resend_id": "01a284d1-80b9-709b-9a23-85fd97417d95"
+    },
+    {
+      "batch": "dec17",
+      "company": "Stars and Strikes",
+      "email": "info@starsandstrikes.org",
+      "status": "success",
+      "resend_id": "01a284d1-8702-74b4-82c6-12f51a347d0e"
+    },
+    {
+      "batch": "dec17",
+      "company": "The Painted Pin",
+      "email": "william@thepaintedpin.com",
+      "status": "success",
+      "resend_id": "01a284d1-8d59-7313-8c85-adfca301a373"
+    },
+    {
+      "batch": "dec17",
+      "company": "Battle & Brew",
+      "email": "marketing@battleandbrew.com",
+      "status": "success",
+      "resend_id": "01a284d1-93bd-719b-ba90-8fc9e688df30"
+    },
+    {
+      "batch": "dec17",
+      "company": "Paranoia Quest Escape the Room",
+      "email": "supportbuford@paranoiaquest.com",
+      "status": "success",
+      "resend_id": "01a284d1-9a12-70c5-98e9-061e5281dd86"
+    },
+    {
+      "batch": "dec17",
+      "company": "Odyssey Escape Game",
+      "email": "info@odysseyescapegame.com",
+      "status": "success",
+      "resend_id": "01a284d1-a069-7bbc-8dae-f3e499e63324"
+    }
+  ],
+  "skipped": [
+    {
+      "batch": "nov05",
+      "company": "Dancing Goats Coffee",
+      "email": "info@dancinggoats.com"
+    },
+    {
+      "batch": "nov05",
+      "company": "Steady Hand Beer Co.",
+      "email": "matt@steadyhandbeerco.com"
+    },
+    {
+      "batch": "nov18",
+      "company": "Muchacho",
+      "email": "info@muchachoatl.com"
+    },
+    {
+      "batch": "nov18",
+      "company": "Little Tart Bakeshop",
+      "email": "info@littletartatl.com"
+    },
+    {
+      "batch": "nov18",
+      "company": "Chrome Yellow Trading Co.",
+      "email": "info@chromeyellowtradingco.com"
+    },
+    {
+      "batch": "nov18",
+      "company": "Monday Night Brewing",
+      "email": "contact@mondaynightbrewing.com"
+    },
+    {
+      "batch": "dec05",
+      "company": "12Stone Church",
+      "email": "info@12stone.com"
+    }
+  ]
+}
