@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Testimonials } from "@/components/Testimonials";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { CompetitorComparison } from "@/components/CompetitorComparison";
+import { HolidayProductionBanner } from "@/components/HolidayProductionPopup";
 import { APPAREL_STYLES } from "@/lib/apparel";
 import { LOCATIONS } from "@/lib/locations";
 import {
@@ -291,6 +292,9 @@ function HomePage() {
           </motion.div>
         </div>
       </section>
+
+      {/* HOLIDAY SEASON PRODUCTION NOTICE */}
+      <HolidayProductionBanner />
 
       {/* INFINITE SCROLLING MARQUEE */}
       <InfiniteMarquee />
