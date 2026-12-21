@@ -4,6 +4,11 @@ import { X, CheckCircle2, Loader2, Sparkles, ArrowRight, ShieldCheck, Check } fr
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  HOLIDAY_POPUP_STORAGE_KEY,
+  HOLIDAY_POPUP_CLOSED_EVENT,
+  isHolidayProductionWindowActive,
+} from "@/components/HolidayProductionPopup";
 
 export function DiscountPopup() {
   const location = useLocation();
@@ -29,15 +34,40 @@ export function DiscountPopup() {
 
     // Check if user has already seen or closed Dash's VIP deals popup
     const hasSeenPopup = localStorage.getItem("vip_deals_popup_seen");
-    
-    if (!hasSeenPopup) {
-      // Show popup after 3.5 seconds
-      const timer = setTimeout(() => {
+    if (hasSeenPopup) return;
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const scheduleOpen = (delayMs: number) => {
+      timer = setTimeout(() => {
         setIsOpen(true);
         mountTimeRef.current = Date.now();
-      }, 3500);
-      return () => clearTimeout(timer);
+      }, delayMs);
+    };
+
+    // Wait until the Holiday Production Notice has been dismissed so modals never stack
+    const waitingForHolidayNotice =
+      isHolidayProductionWindowActive() &&
+      !sessionStorage.getItem(HOLIDAY_POPUP_STORAGE_KEY);
+
+    if (waitingForHolidayNotice) {
+      const handleHolidayClosed = () => {
+        if (!localStorage.getItem("vip_deals_popup_seen")) {
+          scheduleOpen(4500);
+        }
+      };
+      window.addEventListener(HOLIDAY_POPUP_CLOSED_EVENT, handleHolidayClosed, { once: true });
+      return () => {
+        window.removeEventListener(HOLIDAY_POPUP_CLOSED_EVENT, handleHolidayClosed);
+        if (timer) clearTimeout(timer);
+      };
     }
+
+    // Show popup after 3.5 seconds
+    scheduleOpen(3500);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [isHiddenRoute]);
 
   const handleClose = () => {

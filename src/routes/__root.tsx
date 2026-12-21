@@ -1,4 +1,5 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts, ScrollRestoration } from "@tanstack/react-router";
+import { HolidayProductionPopup } from "@/components/HolidayProductionPopup";
 import { DiscountPopup } from "@/components/DiscountPopup";
 import { FomoPopup } from "@/components/FomoPopup";
 import { Toaster } from "@/components/ui/sonner";
@@ -214,6 +215,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
           <img height="1" width="1" style={{ display: "none" }} src="https://www.facebook.com/tr?id=1153834859032114&ev=PageView&noscript=1" alt="" />
         </noscript>
         {children}
+        <HolidayProductionPopup />
         <DiscountPopup />
         <FomoPopup />
         <Toaster position="top-center" />
