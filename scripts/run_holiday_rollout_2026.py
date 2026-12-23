@@ -6,6 +6,7 @@ import time
 import uuid
 import argparse
 import datetime
+import subprocess
 import requests
 from dotenv import load_dotenv
 
@@ -234,6 +235,13 @@ ShopFastApparel.com | info@shopfastapparel.com | 678-491-2655
     return html_body, text_body
 
 
+RESEND_SESSION = requests.Session()
+RESEND_SESSION.headers.update({
+    "Authorization": f"Bearer {RESEND_KEY}",
+    "Content-Type": "application/json",
+})
+
+
 def send_single_email(to_email: str, subject: str, html_body: str, text_body: str, entity_ref: str):
     payload = {
         "from": FROM_EMAIL,
@@ -246,9 +254,38 @@ def send_single_email(to_email: str, subject: str, html_body: str, text_body: st
             "X-Entity-Ref-ID": entity_ref,
         },
     }
-    resp = requests.post(
+    # Use curl with IPv6/Happy-Eyeballs fast fallback so stalled Cloudflare IPv4 routes never hang
+    try:
+        proc = subprocess.run(
+            [
+                "curl",
+                "-6",
+                "-sS",
+                "--max-time", "15",
+                "-w", "\n%{http_code}",
+                "-X", "POST",
+                "https://api.resend.com/emails",
+                "-H", f"Authorization: Bearer {RESEND_KEY}",
+                "-H", "Content-Type: application/json",
+                "--data-binary", "@-",
+            ],
+            input=json.dumps(payload),
+            text=True,
+            capture_output=True,
+            timeout=20,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            lines = proc.stdout.strip().rsplit("\n", 1)
+            body_str = lines[0] if len(lines) == 2 else ""
+            code = int(lines[-1])
+            parsed = json.loads(body_str) if body_str.startswith("{") else {"raw": body_str}
+            return code, parsed
+    except Exception:
+        pass
+
+    # Fallback to persistent requests.Session()
+    resp = RESEND_SESSION.post(
         "https://api.resend.com/emails",
-        headers={"Authorization": f"Bearer {RESEND_KEY}", "Content-Type": "application/json"},
         json=payload,
         timeout=15,
     )
