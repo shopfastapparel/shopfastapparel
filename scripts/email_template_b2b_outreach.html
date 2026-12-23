@@ -51,6 +51,24 @@
     .text-light { color: #F1F5F9 !important; }
     .text-muted { color: #94A3B8 !important; }
   }
+
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  strong { color: inherit; font-weight: 700; }
+  @media (prefers-color-scheme: dark) {
+    body { background-color: #0B0F19 !important; color: #F1F5F9 !important; }
+    .wrapper, .email-wrapper { background-color: #111827 !important; border-color: #1F2937 !important; }
+    .content, .email-body { background-color: #111827 !important; color: #CBD5E1 !important; }
+    .h1, h1, h2, h3, .text-title, .feature-title, .dm-heading { color: #F8FAFC !important; }
+    .card-bg, .receipt-box, .tracking-box, .manifest-box, .info-box, .dm-card, .layout_border { background-color: #1E293B !important; border-color: #334155 !important; }
+    .footer, .footer-bg { background-color: #0F172A !important; border-color: #1F2937 !important; color: #94A3B8 !important; }
+    .text-light, .layout_firstname, .layout_jobtitle, .layout_company, .layout_text1, .layout_text2, .layout_phone1, .layout_email1 { color: #F1F5F9 !important; }
+    .text-muted, .dm-muted { color: #94A3B8 !important; }
+    p, li, td { color: #CBD5E1; }
+  }
+  [data-ogsc] .wrapper { background-color: #111827 !important; border-color: #1F2937 !important; }
+  [data-ogsc] .card-bg, [data-ogsc] .receipt-box, [data-ogsc] .dm-card { background-color: #1E293B !important; border-color: #334155 !important; }
+  [data-ogsc] .h1, [data-ogsc] .text-title, [data-ogsc] .feature-title { color: #F8FAFC !important; }
+
 </style>
 </head>
 <body style="background-color: #F8FAFC; margin: 0; padding: 24px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0F172A;">
@@ -62,7 +80,7 @@
   <div class="wrapper" style="max-width: 620px; margin: 0 auto; background-color: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #E2E8F0;">
     
     <!-- Top Dark Header -->
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0F172A" style="background-color: #0F172A;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0F172A" style="background-color: #0F172A; background-image: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);">
       <tr>
         <td style="padding: 22px 24px; text-align: center;">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -158,7 +176,7 @@
               <tr>
                 <td width="36" valign="top" style="font-size: 24px; padding-right: 12px;">✨</td>
                 <td valign="top">
-                  <strong style="color: #0F172A; font-size: 14px; display: block; margin-bottom: 2px;">Commercial Ultra HD DTF Transfers</strong>
+                  <strong style="color: inherit; font-size: 14px; display: block; margin-bottom: 2px;">Commercial Ultra HD DTF Transfers</strong>
                   <span style="color: #475569; font-size: 13px; line-height: 1.5; display: block;">High-elasticity polyurethane adhesive that stretches with movement and withstands 60+ commercial wash cycles without peeling or cracking. Photographic color gradients included!</span>
                 </td>
               </tr>
@@ -171,7 +189,7 @@
               <tr>
                 <td width="36" valign="top" style="font-size: 24px; padding-right: 12px;">⚡</td>
                 <td valign="top">
-                  <strong style="color: #0F172A; font-size: 14px; display: block; margin-bottom: 2px;">Lightning-Fast Local Turnaround</strong>
+                  <strong style="color: inherit; font-size: 14px; display: block; margin-bottom: 2px;">Lightning-Fast Local Turnaround</strong>
                   <span style="color: #475569; font-size: 13px; line-height: 1.5; display: block;">Standard 7–10 business days from approved proof, with local emergency rush options available. No offshore delays or weeks waiting on freight brokers.</span>
                 </td>
               </tr>
@@ -184,7 +202,7 @@
               <tr>
                 <td width="36" valign="top" style="font-size: 24px; padding-right: 12px;">🛡️</td>
                 <td valign="top">
-                  <strong style="color: #0F172A; font-size: 14px; display: block; margin-bottom: 2px;">Zero Hidden Fees &amp; 100% Quality Inspected</strong>
+                  <strong style="color: inherit; font-size: 14px; display: block; margin-bottom: 2px;">Zero Hidden Fees &amp; 100% Quality Inspected</strong>
                   <span style="color: #475569; font-size: 13px; line-height: 1.5; display: block;">No setup fees, no color count penalties, and free digital proofs. Every single piece is inspected and sealed by Dash before dispatch.</span>
                 </td>
               </tr>
@@ -194,7 +212,7 @@
       </table>
 
       <!-- Exclusive Welcome Offer Card -->
-      <div style="background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); border: 2px solid #10B981; border-radius: 12px; padding: 22px 20px; text-align: center; margin-bottom: 28px;">
+      <div style="background-color: #F0FDF4; border: 2px solid #10B981; border-radius: 12px; padding: 22px 20px; text-align: center; margin-bottom: 28px;">
         <span style="font-size: 12px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px;">Exclusive New Neighbor Offer</span>
         <h3 style="font-size: 19px; font-weight: 800; color: #065F46; margin: 0 0 8px 0;">Get 15% Off Your First Order + Free Fabric Sample Swatch</h3>
         <p style="color: #065F46; font-size: 13.5px; line-height: 1.5; margin: 0 0 16px 0;">

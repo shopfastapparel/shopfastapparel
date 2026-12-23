@@ -1,42 +1,67 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <style>
-  body { font-family: 'Inter', Arial, sans-serif; background-color: #F9FAFB; margin: 0; padding: 20px; color: #111827; }
-  .wrapper { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-  .header { background-color: #111827; padding: 22px 24px; text-align: center; }
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; background-color: #F8FAFC; margin: 0; padding: 20px; color: #1E293B; }
+  .wrapper { max-width: 620px; margin: 0 auto; background-color: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.08); border: 1px solid #E2E8F0; }
+  .header { background-color: #0F172A; background-image: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); padding: 22px 24px; text-align: center; }
   .header img { height: 52px; max-height: 52px; }
-  .content { padding: 40px; }
-  .h1 { font-size: 24px; font-weight: 800; color: #111827; margin-top: 0; }
-  p { font-size: 16px; line-height: 1.6; color: #4B5563; margin-bottom: 20px; }
+  .content { padding: 32px 28px; color: #334155; }
+  .h1 { font-size: 23px; font-weight: 800; color: #1E293B; margin-top: 0; line-height: 1.3; }
+  p { font-size: 15.5px; line-height: 1.65; color: #334155; margin-bottom: 18px; }
   strong { color: inherit; font-weight: 700; }
-  .cta-container { text-align: center; margin: 40px 0; }
-  .cta-button { display: inline-block; background-color: #FF007F; color: #ffffff !important; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 32px; border-radius: 50px; text-align: center; }
-  .footer { padding: 30px; background-color: #F9FAFB; border-top: 1px solid #E5E7EB; text-align: center; color: #6B7280; font-size: 14px; }
-  .signature-name { font-weight: 700; color: #111827; font-size: 16px; margin: 0 0 4px 0; }
-  .signature-title { color: #6B7280; margin: 0; }
-  .links a { color: #FF007F; text-decoration: none; font-weight: 600; }
+  .cta-container { text-align: center; margin: 32px 0; }
+  .cta-button { display: inline-block; background-color: #DB2777; background-image: linear-gradient(135deg, #EC4899 0%, #DB2777 100%); color: #FFFFFF !important; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 32px; border-radius: 50px; text-align: center; }
+  .footer { padding: 26px 24px; background-color: #F8FAFC; border-top: 1px solid #E2E8F0; text-align: center; color: #64748B; font-size: 13.5px; }
+  .signature-name { font-weight: 700; color: #1E293B; font-size: 16px; margin: 0 0 4px 0; }
+  .signature-title { color: #64748B; margin: 0; }
+  .links a { color: #DB2777; text-decoration: none; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    body { background-color: #0B0F19 !important; color: #F1F5F9 !important; }
+    .wrapper { background-color: #111827 !important; border-color: #1F2937 !important; }
+    .content { background-color: #111827 !important; color: #CBD5E1 !important; }
+    .h1 { color: #F8FAFC !important; }
+    p, li, td { color: #CBD5E1; }
+    .content strong, .content h2, .content h3 { color: #F8FAFC !important; }
+    .dm-card { background-color: #1E293B !important; border-color: #334155 !important; }
+    .footer { background-color: #0F172A !important; border-color: #1F2937 !important; color: #94A3B8 !important; }
+    .signature-name, .dm-heading { color: #F8FAFC !important; }
+    .dm-body { color: #CBD5E1 !important; }
+    .dm-muted { color: #94A3B8 !important; }
+    .layout_border { background-color: #1E293B !important; border-color: #334155 !important; }
+    .layout_firstname, .layout_jobtitle, .layout_company, .layout_text1, .layout_text2, .layout_phone1, .layout_email1 { color: #F1F5F9 !important; }
+  }
+  [data-ogsc] .wrapper { background-color: #111827 !important; border-color: #1F2937 !important; }
+  [data-ogsc] .h1, [data-ogsc] .dm-heading { color: #F8FAFC !important; }
+  [data-ogsc] .content, [data-ogsc] .dm-body { color: #CBD5E1 !important; }
+  [data-ogsc] .dm-card { background-color: #1E293B !important; border-color: #334155 !important; }
 </style>
 </head>
-<body>
-  <div class="wrapper">
-    <table class="main" width="100%" cellpadding="0" cellspacing="0">
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; background-color: #F8FAFC; margin: 0; padding: 20px; color: #1E293B;">
+  <div class="wrapper" style="max-width: 620px; margin: 0 auto; background-color: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.08); border: 1px solid #E2E8F0;">
+    <table class="main" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr>
-        <td class="header">
+        <td class="header" bgcolor="#0F172A" style="background-color: #0F172A; background-image: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); padding: 22px 24px; text-align: center;">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
             <tr>
               <td align="left" valign="middle">
-                <a href="https://www.shopfastapparel.com">
-                  <img src="https://dwtvfrpqizanpnvgkpux.supabase.co/storage/v1/object/public/quote_artwork/mascot/fast_logo_contrasted.png" alt="Fast Custom Apparel" height="52" style="height: 52px; width: auto; max-width: 220px; display: block; border: 0;">
+                <a href="https://www.shopfastapparel.com" style="text-decoration: none;">
+                  <img src="https://dwtvfrpqizanpnvgkpux.supabase.co/storage/v1/object/public/quote_artwork/mascot/fast_logo_contrasted.png" alt="Fast Custom Apparel" height="50" style="height: 50px; width: auto; max-width: 220px; display: block; border: 0;">
                 </a>
               </td>
               <td align="right" valign="middle">
-                <div style="display: inline-block; background: rgba(0, 229, 255, 0.15); border: 1.5px solid #00E5FF; border-radius: 20px; padding: 4px 10px;">
+                <div style="display: inline-block; background-color: #164E63; background-image: linear-gradient(135deg, #164E63 0%, #0E7490 100%); border: 1.5px solid #22D3EE; border-radius: 20px; padding: 4px 11px;">
                   <table cellpadding="0" cellspacing="0" border="0">
                     <tr>
                       <td valign="middle" style="padding-right: 6px;">
                         <img src="https://dwtvfrpqizanpnvgkpux.supabase.co/storage/v1/object/public/quote_artwork/mascot/dash_avatar_circle.png" alt="Dash" width="20" height="20" style="border-radius: 50%; display: block;">
                       </td>
-                      <td valign="middle" style="font-size: 11.5px; font-weight: 800; color: #00E5FF; text-transform: uppercase; letter-spacing: 0.5px;">
+                      <td valign="middle" style="font-size: 11px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.5px;">
                         Powered by Dash
                       </td>
                     </tr>
@@ -48,20 +73,40 @@
         </td>
       </tr>
       <tr>
-        <td class="content">
-          <h1 class="h1">{{TITLE}}</h1>
+        <td class="content" style="padding: 32px 28px; color: #334155;">
+          <h1 class="h1" style="font-size: 23px; font-weight: 800; color: #1E293B; margin-top: 0; line-height: 1.3;">{{TITLE}}</h1>
           {{BODY}}
         </td>
       </tr>
       <tr>
-        <td class="footer">
-          <table class="signature_tbl" cellpadding="0" cellspacing="0" border="0" style="margin:0.1px; border-collapse:collapse;font-size:10px;font-family:Inter,sans-serif;"> <tbody><tr> <td class="layout_maintd" style="margin:0.1px; line-height:16px;font-family:Inter, sans-serif; border-collapse:collapse;"><table cellpadding="0" cellspacing="0" style="margin:0.1px; border-collapse: separate"> <tbody><tr> <td valign="top" align="left" class="layout_border" style="margin:0.1px; border-collapse:collapse; padding:25px; border-radius:5px; border-width: 2px; border-color:#e2e2e2; border-style: solid;"><table width="100%" border="0" cellspacing="0" cellpadding="0"> <tbody><tr> <td valign="middle" align="center" style="margin:0.1px; padding:0 15px 0 0; border-collapse:collapse;"><a href="https://www.shopfastapparel.com" id="layout_link"><img class="layout_logo" src="https://image.customesignature.com/images/signature-logo/12061" width="185"></a></td> <td valign="top" align="left" class="layout_divider" style="margin:0.1px; border:none; border-left-width:4px; border-left-color:#e2e2e2; border-left-style: solid; padding:0 0 0 15px; border-collapse:collapse;"><table cellpadding="0" cellspacing="0" border="0" style="margin:0.1px; border-collapse:collapse;"> <tbody><tr> <td valign="top" align="left" style="margin:0.1px; padding:0 15px 0 0;display:reversed;" class="htmltogifClass"><img style="display:inline;border-radius:0px" class="signature_profile image_gif_overlay" src="https://image.customesignature.com/images/signature-profile/12061/32393" width="72"></td> </tr> <tr> <td style="margin:0.1px; padding-bottom:10px;"><table border="0" cellspacing="0" cellpadding="0"> <tbody><tr> <td style="margin:0.1px; padding:15px 0 0 0; border-collapse: collapse;"><table border="0" cellspacing="0" cellpadding="0"> <tbody><tr> <td align="left" valign="middle" style="margin:0.1px;"><span class="layout_firstname" style="font-weight:bold; font-style:normal; color:#000000; font-size:16px;">Tavarus Johnson</span> </td> <td align="left" valign="middle" style="margin:0.1px; padding-left:5px;"><img class="layout_verified" width="15" height="15" src="https://image.customesignature.com/images/static/images/verify.gif" style="margin:0.1px; display:inline;"></td> </tr> </tbody></table></td> </tr> <tr> <td style="margin:0.1px;"><span class="layout_jobtitle" style="font-weight:normal; font-style:normal; color:#000000; font-size:12px;">Founder + Lead Designer</span></td> </tr> </tbody></table></td> </tr> <tr> <td style="margin:0.1px;"><span class="layout_company" style="font-weight:bold; font-style:normal; color:#000000; font-size:12px;">Fast Custom Apparel of GA</span></td> </tr> <tr> <td style="margin:0.1px;"> <span class="layout_text_label1 label" style="font-weight:bold; font-style:normal; color:#000000; font-size:12px;"></span><span class="layout_text1" style="font-weight:normal; font-style:normal; color:#000000; font-size:12px;">Subsidiary of Johnson Apparel Enterprises of GA</span></td> </tr> <tr> <td style="margin:0.1px;"> <span class="layout_text_label2 label" style="font-weight:bold; font-style:normal; color:#000000; font-size:12px;"></span><span class="layout_text2" style="font-weight:normal; font-style:normal; color:#000000; font-size:12px;">9AM - 8PM EST</span></td> </tr>   <tr> <td style="margin:0.1px;"> </td> </tr> <tr> <td style="margin:0.1px;"> <a href="tel:16784912655" class="layout_phone_label1 label" style="text-decoration: none;font-weight:bold; font-style:normal; color:#000000; font-size:12px;"><span class="layout_phone1" style="font-weight:normal; font-style:normal; color:#000000; font-size:12px;">(678) 491-2655</span></a><a href="http://voice.google.com/calls?a=nc,%2B16784912655" class="gv-tel-link" target="_blank" rel="noopener" title="Call +1 678-491-2655 via Google Voice"></a></td> </tr>          <tr> <td style="margin:0.1px;"> <a href="mailto:info@shopfastapparel.com" class="layout_email_label1 label" style="text-decoration: none;font-weight:bold; font-style:normal; color:#000000; font-size:12px;"><span class="layout_email1" style="font-weight:normal; font-style:normal; color:#000000; font-size:12px;">info@shopfastapparel.com</span></a></td> </tr>                    <tr> <td style="margin:0.1px; padding:10px 0 0 0; border-collapse:collapse;"><table cellpadding="0" cellspacing="0" border="0" style="margin:0.1px; border-collapse:collapse;"> <tbody><tr><td class="layout-web-icon sicon" style="padding:0 4px 0 0"><a href="https://www.shopfastapparel.com" target="_blank"><img alt="" src="https://image.customesignature.com/images/static/images/social/animation/4/web-icon.gif" width="24"></a></td><td class="layout-insta-icon sicon" style="padding:0 4px 0 0"><a href="https://www.instagram.com/shopfastapparel" target="_blank"><img alt="" src="https://image.customesignature.com/images/static/images/social/animation/4/insta-icon.gif" width="24"></a></td> <td class="layout-custombtn" style="margin:0.1px;"><a href="https://www.shopfastapparel.com/quote" target="_blank"><img alt="" src="https://image.customesignature.com/images/static/images/custome/animation/3/getaquote.gif" width="102" class="scusbtn" style="display:block;"></a></td></tr> </tbody></table></td> </tr> <tr> <td style="margin:0.1px; border-collapse:collapse;"><table cellpadding="0" cellspacing="0" border="0" style="margin:0.1px; border-collapse:collapse;"> <tbody><tr></tr> </tbody></table></td> </tr> </tbody></table></td> </tr> </tbody></table></td> </tr> <tr> <td align="left" valign="top" style="margin:0.1px;"><table border="0" cellspacing="0" cellpadding="0"> <tbody><tr> <td style="border-collapse:collapse; padding:10px 5px 0 0; display:inline-flex;margin:0.1px;"><table border="0" cellspacing="0" cellpadding="0"><tbody><tr><td class="imagetopngClass" data-image-name="ctabtn1"><a href="https://www.shopfastapparel.com/shop"><img height="23" width="162" style="vertical-align: middle;" src="https://image.customesignature.com/images/static/htmltoimage/12061/32393/ctabtn1.png?v=1782138203"></a></td></tr></tbody></table></td> <td style="border-collapse:collapse; padding:10px 5px 0 0; display:inline-flex;margin:0.1px;"><table border="0" cellspacing="0" cellpadding="0"><tbody><tr><td class="imagetopngClass" data-image-name="ctabtn2"><a href="https://www.shopfastapparel.com/quote"><img height="23" width="150" style="vertical-align: middle;" src="https://image.customesignature.com/images/static/htmltoimage/12061/32393/ctabtn2.png?v=1782138203"></a></td></tr></tbody></table></td> <td style="border-collapse:collapse; padding:10px 5px 0 0; display:inline-flex;margin:0.1px;"><table border="0" cellspacing="0" cellpadding="0"><tbody><tr><td class="imagetopngClass" data-image-name="ctabtn3"><a href="https://www.shopfastapparel.com/contact"><img height="23" width="162" style="vertical-align: middle;" src="https://image.customesignature.com/images/static/htmltoimage/12061/32393/ctabtn3.png?v=1782138203"></a></td></tr></tbody></table></td> </tr> </tbody></table></td> </tr>       </tbody></table></td> </tr></tbody></table>                                                
-          <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #E5E7EB; text-align: center; color: #6B7280; font-size: 13px;">
-            <p style="margin: 0 0 4px 0; font-weight: 700; color: #111827;">Fast Apparel of GA</p>
-            <p style="margin: 0 0 4px 0; font-size: 12px; color: #4B5563;">Commercial Ultra HD DTF Printing</p>
-            <p style="margin: 0; font-size: 12px;">
-              <a href="https://www.shopfastapparel.com" style="color: #FF007F; text-decoration: none; font-weight: 600;">www.shopfastapparel.com</a> • <a href="tel:16784912655" style="color: #4B5563; text-decoration: none;">(678) 491-2655</a>
-            </p>
+        <td class="footer" style="padding: 24px; background-color: #F8FAFC; border-top: 1px solid #E2E8F0; text-align: center; color: #64748B; font-size: 13.5px;">
+          <table role="presentation" class="dm-card" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; margin-bottom: 16px;">
+            <tr>
+              <td style="padding: 16px 18px; text-align: left;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td width="58" valign="middle" style="padding-right: 12px;">
+                      <img src="https://dwtvfrpqizanpnvgkpux.supabase.co/storage/v1/object/public/quote_artwork/mascot/dash_avatar_circle.png" alt="Dash the Cheetah" width="48" height="48" style="display: block; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #06B6D4;">
+                    </td>
+                    <td valign="middle">
+                      <div class="dm-heading" style="font-size: 15px; font-weight: 800; color: #1E293B;">Tavarus Johnson</div>
+                      <div class="dm-body" style="font-size: 12.5px; color: #475569;">Founder &amp; Lead Designer &bull; Fast Custom Apparel of GA</div>
+                      <div class="dm-muted" style="font-size: 12px; color: #64748B; margin-top: 3px;">
+                        <a href="https://www.shopfastapparel.com" style="color: #0891B2; text-decoration: none; font-weight: 600;">www.shopfastapparel.com</a>
+                        &nbsp;&bull;&nbsp;
+                        <a href="mailto:info@shopfastapparel.com" style="color: #0891B2; text-decoration: none;">info@shopfastapparel.com</a>
+                        &nbsp;&bull;&nbsp;
+                        <a href="tel:16784912655" style="color: #0891B2; text-decoration: none;">(678) 491-2655</a>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <div style="text-align: center; color: #64748B; font-size: 12.5px;">
+            <p class="dm-heading" style="margin: 0 0 4px 0; font-weight: 700; color: #1E293B; font-size: 13px;">Fast Custom Apparel of GA</p>
+            <p class="dm-muted" style="margin: 0; font-size: 12px; color: #64748B;">Commercial Ultra HD DTF Printing &bull; Lawrenceville &amp; Metro Atlanta, GA &bull; 9AM–8PM EST</p>
           </div>
         </td>
       </tr>
