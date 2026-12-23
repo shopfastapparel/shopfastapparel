@@ -402,7 +402,7 @@ ORDER & INVOICE REFERENCE:
 
 HOW DID WE DO? WE'D LOVE YOUR FEEDBACK! ⭐⭐⭐⭐⭐
 As a local Georgia small business, your feedback means the world to our crew. If you're thrilled with how your custom apparel turned out, please take 30 seconds to leave us a quick review on Google:
-https://share.google/a062JEeKOiIY8A9vK
+https://g.page/r/CfVNMYmMVrIUEBM/review
 
 📸 If possible, please snap a team photo wearing the shirts—Dash and our team love seeing them in action!
 

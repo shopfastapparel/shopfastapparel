@@ -371,7 +371,7 @@ export function generateDeliveredEmailHtml(record: ShippedOrderRecord): string {
         <p style="font-size: 13.5px; color: #78350F; margin: 0 0 16px 0; line-height: 1.6;">
           As a local Georgia small business, your feedback means the world to our production team and helps other local teams find us. If you love how your custom apparel turned out, please take 30 seconds to drop us a quick 5-star review on Google:
         </p>
-        <a href="https://share.google/a062JEeKOiIY8A9vK" target="_blank" style="display: inline-block; background-color: #D97706; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 28px; border-radius: 8px; box-shadow: 0 3px 8px rgba(217,119,6,0.35);">
+        <a href="https://g.page/r/CfVNMYmMVrIUEBM/review" target="_blank" style="display: inline-block; background-color: #D97706; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 28px; border-radius: 8px; box-shadow: 0 3px 8px rgba(217,119,6,0.35);">
           Leave a 5-Star Google Review &rarr;
         </a>
         <p style="font-size: 12px; color: #B45309; margin: 12px 0 0 0; font-style: italic;">
@@ -470,7 +470,7 @@ ORDER & INVOICE REFERENCE:
 
 HOW DID WE DO? WE'D LOVE YOUR FEEDBACK! ⭐⭐⭐⭐⭐
 As a local Georgia small business, your feedback means the world to our crew. If you're thrilled with how your custom apparel turned out, please take 30 seconds to leave us a quick review on Google:
-https://share.google/a062JEeKOiIY8A9vK
+https://g.page/r/CfVNMYmMVrIUEBM/review
 
 📸 If possible, please snap a team photo wearing the shirts—Dash and our team love seeing them in action!
 
