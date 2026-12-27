@@ -33,6 +33,11 @@ export function Footer() {
           </h4>
           <ul className="space-y-2 text-sm text-background/80">
             <li>
+              <Link to="/services/graduation" className="hover:text-yellow-brand text-background font-semibold">
+                Graduation Stoles, Sashes &amp; Apparel
+              </Link>
+            </li>
+            <li>
               <Link to="/services/custom-tshirts" className="hover:text-background font-medium">
                 Custom T-Shirt Printing
               </Link>

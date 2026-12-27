@@ -7,7 +7,8 @@ import { Logo } from "@/components/Logo";
 import { PRIMARY_PHONE } from "@/lib/locations";
 
 const NAV = [
-  { label: "Design Studio", to: "/designer" as const, isNew: true },
+  { label: "Design Studio", to: "/designer" as const },
+  { label: "Graduation", to: "/services/graduation" as const, isNew: true },
   { label: "Custom T-Shirts", to: "/services/custom-tshirts" as const },
   { label: "Full Catalog", to: "/catalog" as const },
   { label: "Bulk & Teams", to: "/services/team-bulk" as const },

@@ -32,6 +32,7 @@ import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as ServicesTeamBulkRouteImport } from './routes/services.team-bulk'
 import { Route as ServicesPromotionalProductsRouteImport } from './routes/services.promotional-products'
+import { Route as ServicesGraduationRouteImport } from './routes/services.graduation'
 import { Route as ServicesFamilyTeesRouteImport } from './routes/services.family-tees'
 import { Route as ServicesDtfTransfersRouteImport } from './routes/services.dtf-transfers'
 import { Route as ServicesCustomTshirtsRouteImport } from './routes/services.custom-tshirts'
@@ -179,6 +180,11 @@ const ServicesPromotionalProductsRoute =
     path: '/services/promotional-products',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesGraduationRoute = ServicesGraduationRouteImport.update({
+  id: '/services/graduation',
+  path: '/services/graduation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesFamilyTeesRoute = ServicesFamilyTeesRouteImport.update({
   id: '/services/family-tees',
   path: '/services/family-tees',
@@ -379,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/services/custom-tshirts': typeof ServicesCustomTshirtsRoute
   '/services/dtf-transfers': typeof ServicesDtfTransfersRoute
   '/services/family-tees': typeof ServicesFamilyTeesRoute
+  '/services/graduation': typeof ServicesGraduationRoute
   '/services/promotional-products': typeof ServicesPromotionalProductsRoute
   '/services/team-bulk': typeof ServicesTeamBulkRoute
   '/blog/': typeof BlogIndexRoute
@@ -434,6 +441,7 @@ export interface FileRoutesByTo {
   '/services/custom-tshirts': typeof ServicesCustomTshirtsRoute
   '/services/dtf-transfers': typeof ServicesDtfTransfersRoute
   '/services/family-tees': typeof ServicesFamilyTeesRoute
+  '/services/graduation': typeof ServicesGraduationRoute
   '/services/promotional-products': typeof ServicesPromotionalProductsRoute
   '/services/team-bulk': typeof ServicesTeamBulkRoute
   '/blog': typeof BlogIndexRoute
@@ -490,6 +498,7 @@ export interface FileRoutesById {
   '/services/custom-tshirts': typeof ServicesCustomTshirtsRoute
   '/services/dtf-transfers': typeof ServicesDtfTransfersRoute
   '/services/family-tees': typeof ServicesFamilyTeesRoute
+  '/services/graduation': typeof ServicesGraduationRoute
   '/services/promotional-products': typeof ServicesPromotionalProductsRoute
   '/services/team-bulk': typeof ServicesTeamBulkRoute
   '/blog/': typeof BlogIndexRoute
@@ -547,6 +556,7 @@ export interface FileRouteTypes {
     | '/services/custom-tshirts'
     | '/services/dtf-transfers'
     | '/services/family-tees'
+    | '/services/graduation'
     | '/services/promotional-products'
     | '/services/team-bulk'
     | '/blog/'
@@ -602,6 +612,7 @@ export interface FileRouteTypes {
     | '/services/custom-tshirts'
     | '/services/dtf-transfers'
     | '/services/family-tees'
+    | '/services/graduation'
     | '/services/promotional-products'
     | '/services/team-bulk'
     | '/blog'
@@ -657,6 +668,7 @@ export interface FileRouteTypes {
     | '/services/custom-tshirts'
     | '/services/dtf-transfers'
     | '/services/family-tees'
+    | '/services/graduation'
     | '/services/promotional-products'
     | '/services/team-bulk'
     | '/blog/'
@@ -713,6 +725,7 @@ export interface RootRouteChildren {
   ServicesCustomTshirtsRoute: typeof ServicesCustomTshirtsRoute
   ServicesDtfTransfersRoute: typeof ServicesDtfTransfersRoute
   ServicesFamilyTeesRoute: typeof ServicesFamilyTeesRoute
+  ServicesGraduationRoute: typeof ServicesGraduationRoute
   ServicesPromotionalProductsRoute: typeof ServicesPromotionalProductsRoute
   ServicesTeamBulkRoute: typeof ServicesTeamBulkRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -884,6 +897,13 @@ declare module '@tanstack/react-router' {
       path: '/services/promotional-products'
       fullPath: '/services/promotional-products'
       preLoaderRoute: typeof ServicesPromotionalProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/graduation': {
+      id: '/services/graduation'
+      path: '/services/graduation'
+      fullPath: '/services/graduation'
+      preLoaderRoute: typeof ServicesGraduationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/family-tees': {
@@ -1145,6 +1165,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesCustomTshirtsRoute: ServicesCustomTshirtsRoute,
   ServicesDtfTransfersRoute: ServicesDtfTransfersRoute,
   ServicesFamilyTeesRoute: ServicesFamilyTeesRoute,
+  ServicesGraduationRoute: ServicesGraduationRoute,
   ServicesPromotionalProductsRoute: ServicesPromotionalProductsRoute,
   ServicesTeamBulkRoute: ServicesTeamBulkRoute,
   BlogIndexRoute: BlogIndexRoute,
