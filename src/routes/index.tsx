@@ -29,7 +29,7 @@ import {
   Briefcase,
   CheckCircle2,
   Smartphone,
-  Flame,
+  GraduationCap,
 } from "lucide-react";
 import heroShirts from "@/assets/hero-shirts.jpg";
 
@@ -463,18 +463,18 @@ function HomePage() {
         </motion.div>
       </section>
 
-      {/* FEATURED BUNDLE DEALS (T-SHIRTS & FLEECE) */}
+      {/* FEATURED SPECIALS (T-SHIRT BUNDLE & CLASS OF 2027 GRADUATION) */}
       <section className="bg-ink border-y border-ink py-16">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-brand text-ink text-xs font-bold uppercase tracking-widest mb-3 border border-yellow-brand/40 shadow-sm">
-              <Zap className="w-4 h-4 fill-ink" /> Limited-Time Bundle Specials
+              <Zap className="w-4 h-4 fill-ink" /> Featured Specials &amp; Bundles
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
-              Unbeatable Custom Bundles. <span className="text-yellow-brand">Zero Setup Fees.</span>
+              Unbeatable Custom Bundles &amp; <span className="text-yellow-brand">Graduation Gear.</span>
             </h2>
             <p className="text-white/75 text-base md:text-lg mt-3">
-              Lock in wholesale bundle pricing with high-definition DTF prints, free shipping, and zero hidden costs.
+              Lock in wholesale tee bundle pricing or design Class of 2027 graduation sashes and matching family tees—with zero hidden setup fees.
             </p>
           </div>
 
@@ -536,59 +536,86 @@ function HomePage() {
               </Button>
             </motion.div>
 
-            {/* DEAL 2: FALL FLEECE DEAL (HOODIES & CREWNECKS) */}
+            {/* DEAL 2: CLASS OF 2027 GRADUATION SASHES & TEES */}
             <motion.div
               initial="hidden"
               whileInView="show"
               viewport={{ once: true }}
               variants={fadeInLeft}
-              className="bg-card/10 backdrop-blur-sm border-2 border-amber-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-amber-500/70 transition-all relative overflow-hidden group shadow-2xl"
+              className="bg-card/10 backdrop-blur-sm border-2 border-magenta-brand/40 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-magenta-brand/80 transition-all relative overflow-hidden group shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
-                    <Flame className="w-3.5 h-3.5 fill-amber-400" /> Fall Fleece Special
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-magenta-brand/20 text-magenta-brand text-xs font-bold uppercase tracking-wider border border-magenta-brand/40">
+                    <GraduationCap className="w-3.5 h-3.5" /> Class of 2027 Graduation
                   </span>
-                  <span className="text-xs font-semibold text-amber-300">12 for $299 • 24 for $499</span>
+                  <span className="text-xs font-semibold text-yellow-brand">Sashes from $29 • No Minimums</span>
                 </div>
 
-                <div className="relative mb-6 rounded-xl overflow-hidden border-2 border-amber-500/20">
-                  <img 
-                    src="/images/deals/hoodie_crew_var1_hangers.webp" 
-                    alt="Fall Fleece Deal - Custom Hoodies & Crewnecks" 
-                    className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-3 right-3 bg-amber-500 text-white font-display text-xl sm:text-2xl px-3 py-1 rounded-full border-2 border-ink shadow-md">
-                    From $20.79
+                <div className="relative mb-6 rounded-xl overflow-hidden border-2 border-magenta-brand/30 bg-white aspect-[16/10]">
+                  <div className="grid grid-cols-3 gap-2 p-2.5 h-full items-center">
+                    <div className="relative h-full rounded-lg bg-slate-50 border border-slate-200 overflow-hidden flex flex-col items-center justify-center p-1.5">
+                      <img
+                        src="/images/graduation/style-7-electric-collage.webp"
+                        alt="Electric Photo Collage Custom Graduation Sash"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-1.5 left-1.5 right-1.5 bg-ink/85 text-white text-[10px] font-bold uppercase tracking-wider text-center py-0.5 rounded">
+                        Photo Sashes
+                      </span>
+                    </div>
+                    <div className="relative h-full rounded-lg bg-slate-50 border border-slate-200 overflow-hidden flex flex-col items-center justify-center p-1.5">
+                      <img
+                        src="/images/graduation/style-8-brushstroke-spirit.webp"
+                        alt="Brushstroke Spirit Custom Graduation Stole"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-1.5 left-1.5 right-1.5 bg-ink/85 text-white text-[10px] font-bold uppercase tracking-wider text-center py-0.5 rounded">
+                        Spirit Stoles
+                      </span>
+                    </div>
+                    <div className="relative h-full rounded-lg bg-slate-50 border border-slate-200 overflow-hidden flex flex-col items-center justify-center p-1.5">
+                      <img
+                        src="/images/apparel/gildan-64000.jpg"
+                        alt="Custom Class of 2027 Graduation Family Tees"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-1.5 left-1.5 right-1.5 bg-magenta-brand text-white text-[10px] font-bold uppercase tracking-wider text-center py-0.5 rounded">
+                        Grad Tees
+                      </span>
+                    </div>
+                  </div>
+                  <div className="absolute top-3 right-3 bg-magenta-brand text-white font-display text-lg sm:text-xl px-3 py-1 rounded-full border-2 border-ink shadow-md">
+                    Sashes $29+
                   </div>
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl text-white mb-2">
-                  Custom Hoodies & <span className="text-amber-400">Crewneck Sweatshirts</span>
+                  Custom Graduation <span className="text-magenta-brand">Sashes &amp; Tees</span>
                 </h3>
                 <p className="text-white/80 text-sm sm:text-base mb-6 leading-relaxed">
-                  Heavyweight 8.0 oz pill-resistant fleece. Choose pullover hoodies (Gildan 18500), classic crewnecks (18000), or mix and match both in your pack!
+                  Walk the stage in a custom 70&quot; glossy satin graduation sash or stole—and outfit Mom, Dad, and the entire grad crew in matching Class of 2027 tees, senior hoodies, and crewnecks.
                 </p>
 
                 <ul className="space-y-2.5 mb-8 text-sm text-white/90">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                    <span><strong>Hoodies, Crewnecks, or Mix Both</strong> in 1 Pack</span>
+                    <CheckCircle2 className="w-4 h-4 text-magenta-brand flex-shrink-0" />
+                    <span><strong>70&quot; Custom Sashes &amp; Stoles</strong> — 9 Photo, Heritage &amp; Classic Styles</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                    <span><strong>Full-Color DTF Print</strong> with Zero Setup Fees</span>
+                    <CheckCircle2 className="w-4 h-4 text-magenta-brand flex-shrink-0" />
+                    <span><strong>Matching Graduation Tees</strong> — Full-Color Ultra HD DTF (Youth XS–5XL)</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                    <span><strong>Free 24hr Digital Proof</strong> & Free US Shipping</span>
+                    <CheckCircle2 className="w-4 h-4 text-magenta-brand flex-shrink-0" />
+                    <span><strong>No Minimums &amp; Free Digital Proof</strong> — Free Photo Background Removal</span>
                   </li>
                 </ul>
               </div>
 
-              <Button asChild size="lg" className="w-full shadow-[4px_4px_0px_0px_#1a1a2e] border-2 border-ink bg-amber-500 text-ink hover:bg-white text-base font-bold h-13">
-                <Link to="/landing/hoodie-deal">
-                  Claim Fall Fleece Deal <ArrowRight className="ml-2 w-5 h-5" />
+              <Button asChild size="lg" className="w-full shadow-[4px_4px_0px_0px_#1a1a2e] border-2 border-ink bg-magenta-brand text-white hover:bg-white hover:text-ink text-base font-bold h-13">
+                <Link to="/services/graduation">
+                  Shop Graduation Sashes &amp; Tees <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
             </motion.div>
