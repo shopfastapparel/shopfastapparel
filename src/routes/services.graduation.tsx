@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -20,6 +20,8 @@ import {
   Smartphone,
   Layers,
   Award,
+  ZoomIn,
+  X,
 } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,144 @@ import { supabase } from "@/integrations/supabase/client";
 import { PRIMARY_PHONE } from "@/lib/locations";
 
 type StoleCategory = "all" | "photo" | "classic" | "heritage";
+type ShirtCategory = "all" | "photo-family" | "streetwear" | "aesthetic";
+
+type GradShirtStyleItem = {
+  id: string;
+  number: number;
+  name: string;
+  styleLabel: string;
+  tagline: string;
+  image: string;
+  startingPrice: string;
+  priceSub: string;
+  category: Exclude<ShirtCategory, "all">;
+  badge?: string;
+  personalizable: string;
+};
+
+const GRAD_SHIRT_STYLES: GradShirtStyleItem[] = [
+  {
+    id: "grad_shirt_1_the_legacy",
+    number: 1,
+    name: "The Legacy",
+    styleLabel: "Vintage '90s Bootleg Collage",
+    tagline: "Oversized concert-tee aesthetic with multiple graduate portraits, lightning effects & bold SENIOR 2027 type.",
+    image: "/images/graduation/shirts/grad-shirt-1-the-legacy.webp",
+    startingPrice: "$34.99",
+    priceSub: "Personalized Photo Tee",
+    category: "photo-family",
+    badge: "Top Pick",
+    personalizable: "Graduate name, 2–4 photos, school & lightning color",
+  },
+  {
+    id: "grad_shirt_2_the_final_lap",
+    number: 2,
+    name: "The Final Lap",
+    styleLabel: "Motorsport & Racing",
+    tagline: "Checkered flags, racing #27 badge, speed lines & vintage motorsport typography in your school colors.",
+    image: "/images/graduation/shirts/grad-shirt-2-the-final-lap.webp",
+    startingPrice: "$29.99",
+    priceSub: "Comfort Colors / Softstyle",
+    category: "aesthetic",
+    badge: "Trending",
+    personalizable: "School colors, year & custom race number",
+  },
+  {
+    id: "grad_shirt_3_senior_society",
+    number: 3,
+    name: "Senior Society",
+    styleLabel: "Luxury Streetwear",
+    tagline: "Gothic typography, metallic-gold Roman numerals (MMXXVII), subtle chest print & oversized back graphic.",
+    image: "/images/graduation/shirts/grad-shirt-3-senior-society.webp",
+    startingPrice: "$39.99",
+    priceSub: "Front + Oversized Back",
+    category: "streetwear",
+    badge: "Front + Back",
+    personalizable: "Name, school, Roman numerals & color palette",
+  },
+  {
+    id: "grad_shirt_4_the_senior_era",
+    number: 4,
+    name: "The Senior Era",
+    styleLabel: "Coquette & Preppy",
+    tagline: "Checkered coquette bow, pastel ribbons, collegiate block lettering & 'In My Senior Era' script.",
+    image: "/images/graduation/shirts/grad-shirt-4-the-senior-era.webp",
+    startingPrice: "$29.99",
+    priceSub: "Softstyle / Comfort Colors",
+    category: "aesthetic",
+    badge: "Trending",
+    personalizable: "Graduate name, bow accent & pastel/school colors",
+  },
+  {
+    id: "grad_shirt_5_varsity_27",
+    number: 5,
+    name: "Varsity '27",
+    styleLabel: "Faux Chenille & Patchwork",
+    tagline: "Ultra HD DTF printed artwork simulating stitched varsity chenille patches & collegiate textures—zero bulk.",
+    image: "/images/graduation/shirts/grad-shirt-5-varsity-27.webp",
+    startingPrice: "$29.99",
+    priceSub: "Tee, Crewneck or Hoodie",
+    category: "aesthetic",
+    personalizable: "School colors, school name & graduation year",
+  },
+  {
+    id: "grad_shirt_6_the_final_tour",
+    number: 6,
+    name: "The Final Tour",
+    styleLabel: "Senior World Tour Merch",
+    tagline: "Concert-merch style front chest emblem & oversized back tour dates showcasing milestones or classmates.",
+    image: "/images/graduation/shirts/grad-shirt-6-the-final-tour.webp",
+    startingPrice: "$39.99",
+    priceSub: "Front + Oversized Back",
+    category: "streetwear",
+    badge: "Front + Back",
+    personalizable: "Name, school, milestone dates or senior roster",
+  },
+  {
+    id: "grad_shirt_7_graduation_headlines",
+    number: 7,
+    name: "Graduation Headlines",
+    styleLabel: "Newspaper & Magazine Cover",
+    tagline: "Editorial front-page layout starring the graduate's portrait, custom headlines, honors & ceremony date.",
+    image: "/images/graduation/shirts/grad-shirt-7-graduation-headlines.webp",
+    startingPrice: "$34.99",
+    priceSub: "Custom Editorial Print",
+    category: "photo-family",
+    personalizable: "Portrait photo, headline, honors & grad date",
+  },
+  {
+    id: "grad_shirt_8_the_grad_entourage",
+    number: 8,
+    name: "The Grad Entourage",
+    styleLabel: "Matching Family Squad",
+    tagline: "Coordinated shirts for Mom, Dad, Siblings, Grandparents & Crew featuring the graduate's photo & name.",
+    image: "/images/graduation/shirts/grad-shirt-8-the-grad-entourage.webp",
+    startingPrice: "$109.99",
+    priceSub: "5-Shirt Family Bundle",
+    category: "photo-family",
+    badge: "Bundle Deal",
+    personalizable: "Graduate photo, name, colors & each family role",
+  },
+];
+
+const TRENDING_PALETTES = [
+  { name: "Vintage Streetwear", colors: ["#242424", "#E9DDC6", "#8C3139", "#777974"], label: "Charcoal, Cream, Burgundy & Ash" },
+  { name: "Coquette & Preppy", colors: ["#E9AAC0", "#FAEADA", "#ABC4DE", "#A96E87"], label: "Pastel Pink, Blush Cream & Baby Blue" },
+  { name: "Luxury Graduate", colors: ["#161616", "#C5A45D", "#F1E9DA", "#FFFFFF"], label: "Jet Black, Metallic Gold & Champagne" },
+  { name: "Retro Sportswear", colors: ["#74252F", "#183B35", "#D5AB62", "#E4DCC7"], label: "Crimson, Forest Green, Gold & Oatmeal" },
+  { name: "Y2K Futuristic", colors: ["#151515", "#C0C5CD", "#8359DB", "#3CA8D4"], label: "Black, Chrome Silver, Purple & Cyan" },
+];
+
+const GRAD_PRICING_TIERS = [
+  { label: "Gildan 64000 Softstyle Tee", price: "$24.99", note: "Standard Grad Tee" },
+  { label: "Comfort Colors 1717 Tee", price: "$29.99", note: "Vintage Washed Pepper / Ivory / Bay" },
+  { label: "Photo Collage / Editorial Tee", price: "$34.99", note: "Custom Multi-Photo Print" },
+  { label: "Front + Oversized Back Tee", price: "$39.99", note: "Streetwear & Tour Edition" },
+  { label: "Gildan 18000 Crewneck", price: "$39.99", note: "Classic Collegiate Fleece" },
+  { label: "Gildan 18500 Grad Hoodie", price: "$49.99", note: "Heavyweight Keepsake Hoodie" },
+  { label: "5-Shirt Grad Family Bundle", price: "$109.99", note: "Save on Matching Squad Tees!", highlight: true },
+];
 
 type StoleStyleItem = {
   id: string;
@@ -230,7 +370,10 @@ export const Route = createFileRoute("/services/graduation")({
 
 function GraduationPage() {
   const [categoryFilter, setCategoryFilter] = useState<StoleCategory>("all");
+  const [shirtFilter, setShirtFilter] = useState<ShirtCategory>("all");
   const [selectedStyleId, setSelectedStyleId] = useState<string>(STOLE_STYLES[0].id);
+  const [selectedShirtStyleId, setSelectedShirtStyleId] = useState<string>(GRAD_SHIRT_STYLES[0].id);
+  const [selectedBlank, setSelectedBlank] = useState<string>("Comfort Colors 1717 Vintage Tee ($29.99+)");
   const [orderPackage, setOrderPackage] = useState<"stoles" | "apparel" | "bundle">("bundle");
   const [stoleTechnique, setStoleTechnique] = useState<string>("All-Over Sublimation (Full Color)");
   const [stoleQty, setStoleQty] = useState<string>("1");
@@ -252,17 +395,60 @@ function GraduationPage() {
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [calcStyleId, setCalcStyleId] = useState<string>("gildan-64000");
+  const [lightboxItem, setLightboxItem] = useState<{
+    kind: "stole" | "shirt";
+    title: string;
+    subtitle: string;
+    price: string;
+    image: string;
+    details: string;
+    stole?: StoleStyleItem;
+    shirt?: GradShirtStyleItem;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!lightboxItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxItem(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxItem]);
 
   const formRef = useRef<HTMLDivElement>(null);
   const submitQuote = useServerFn(submitQuoteRequest);
 
   const selectedStyle = STOLE_STYLES.find((s) => s.id === selectedStyleId) || STOLE_STYLES[0];
+  const selectedShirtStyle =
+    GRAD_SHIRT_STYLES.find((s) => s.id === selectedShirtStyleId) || GRAD_SHIRT_STYLES[0];
   const calcApparel = APPAREL_STYLES.find((a) => a.id === calcStyleId) || APPAREL_STYLES[0];
 
   const visibleStyles =
     categoryFilter === "all"
       ? STOLE_STYLES
       : STOLE_STYLES.filter((s) => s.category === categoryFilter);
+
+  const visibleShirtStyles =
+    shirtFilter === "all"
+      ? GRAD_SHIRT_STYLES
+      : GRAD_SHIRT_STYLES.filter((s) => s.category === shirtFilter);
+
+  const handleSelectShirtStyle = (shirt: GradShirtStyleItem) => {
+    setSelectedShirtStyleId(shirt.id);
+    if (orderPackage === "stoles") {
+      setOrderPackage("bundle");
+    }
+    if (shirt.id === "grad_shirt_8_the_grad_entourage") {
+      setSelectedBlank("5-Shirt Graduation Family Bundle ($109.99)");
+    } else if (shirt.priceSub.includes("Front + Oversized Back")) {
+      setSelectedBlank("Front + Oversized Back Streetwear Tee ($39.99)");
+    } else if (shirt.id === "grad_shirt_1_the_legacy" || shirt.id === "grad_shirt_7_graduation_headlines") {
+      setSelectedBlank("Personalized Photo Collage / Editorial Tee ($34.99)");
+    } else {
+      setSelectedBlank("Comfort Colors 1717 Vintage Tee ($29.99)");
+    }
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleSelectStyle = (style: StoleStyleItem) => {
     setSelectedStyleId(style.id);
@@ -349,7 +535,9 @@ function GraduationPage() {
 
       if (orderPackage !== "stoles") {
         detailLines.push(
-          `--- Graduation Apparel ---`,
+          `--- THE GRAD COLLECTION '27 Apparel ---`,
+          `Selected Shirt Design: #${selectedShirtStyle.number} — ${selectedShirtStyle.name} (${selectedShirtStyle.styleLabel})`,
+          `Preferred Blank / Bundle: ${selectedBlank}`,
           `Garments Selected: ${apparelTypes.length ? apparelTypes.join(", ") : "TBD"}`,
           `Apparel Sizes & Notes: ${apparelQtyNotes || "TBD"}`
         );
@@ -557,7 +745,36 @@ function GraduationPage() {
                       : "border-ink/15 hover:border-ink shadow-sm hover:shadow-md"
                   }`}
                 >
-                  <div className="relative bg-white p-4 border-b border-border/60">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setLightboxItem({
+                        kind: "stole",
+                        title: `Style #${style.number}: ${style.name}`,
+                        subtitle: style.technique,
+                        price: `${style.startingPrice} (Bulk ${style.bulkPrice})`,
+                        image: style.image,
+                        details: `${style.tagline} — ${style.intakeHint}`,
+                        stole: style,
+                      })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setLightboxItem({
+                          kind: "stole",
+                          title: `Style #${style.number}: ${style.name}`,
+                          subtitle: style.technique,
+                          price: `${style.startingPrice} (Bulk ${style.bulkPrice})`,
+                          image: style.image,
+                          details: `${style.tagline} — ${style.intakeHint}`,
+                          stole: style,
+                        });
+                      }
+                    }}
+                    className="relative bg-white p-4 border-b border-border/60 cursor-zoom-in group"
+                  >
                     <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
                       <span className="bg-ink text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
                         Style #{style.number}
@@ -568,10 +785,13 @@ function GraduationPage() {
                         </span>
                       )}
                     </div>
+                    <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 bg-ink/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs group-hover:bg-magenta-brand transition-colors">
+                      <ZoomIn className="w-3 h-3" /> Tap to Zoom
+                    </span>
                     <img
                       src={style.image}
                       alt={`${style.name} Custom Graduation Stole`}
-                      className="w-full aspect-square object-contain"
+                      className="w-full aspect-square object-contain transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
                   </div>
@@ -686,24 +906,242 @@ function GraduationPage() {
         </div>
       </section>
 
-      {/* CUSTOM GRADUATION TEES, HOODIES & SWEATSHIRTS */}
+      {/* THE GRAD COLLECTION '27 — CUSTOM GRADUATION TEES, HOODIES & SWEATSHIRTS */}
       <section id="grad-apparel" className="py-16 md:py-20 bg-muted/30 border-b">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-magenta-brand mb-2">
-              Outfit the Graduate &amp; the Whole Cheer Squad
+              THE GRAD COLLECTION &apos;27 • Streetwear &amp; Personalized Keepsakes
             </p>
             <h2 className="font-display text-3xl md:text-5xl text-ink">
-              Custom Graduation Tees, Hoodies &amp; Sweatshirts
+              8 Signature Graduation Shirt, Hoodie &amp; Sweatshirt Styles
             </h2>
             <p className="mt-3 text-muted-foreground text-base md:text-lg">
-              Bundle your custom stole with matching <strong>Proud Family Tees</strong>,{" "}
-              <strong>Senior Class Hoodies</strong>, and <strong>Grad Party Crewnecks</strong>—all printed in
-              vibrant commercial Ultra HD DTF with Youth XS through Adult 5XL sizing.
+              Move beyond basic grad tees. Choose from 8 fashion-forward 2027 designs printed in{" "}
+              <strong>Commercial Ultra HD DTF</strong> on Gildan Softstyle, vintage{" "}
+              <strong>Comfort Colors 1717</strong>, crewnecks, and hoodies—or save big with our{" "}
+              <strong>5-Shirt Family Squad Bundle ($109.99)</strong>.
             </p>
+
+            {/* Shirt Style Filter Pills */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {[
+                { key: "all" as const, label: "All 8 Shirt Styles" },
+                { key: "photo-family" as const, label: "Photo Collage & Family Squad" },
+                { key: "streetwear" as const, label: "Streetwear & Tour Merch" },
+                { key: "aesthetic" as const, label: "Racing, Coquette & Varsity" },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setShirtFilter(tab.key)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${
+                    shirtFilter === tab.key
+                      ? "bg-ink text-white border-ink shadow-sm"
+                      : "bg-white text-ink border-ink/20 hover:border-ink"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          {/* 8 Signature Graduation Shirt Design Cards */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {visibleShirtStyles.map((shirt) => {
+              const isSelected = selectedShirtStyleId === shirt.id;
+              return (
+                <div
+                  key={shirt.id}
+                  className={`bg-white rounded-2xl border-2 transition-all flex flex-col overflow-hidden ${
+                    isSelected
+                      ? "border-magenta-brand ring-4 ring-magenta-brand/15 shadow-lg"
+                      : "border-ink/15 hover:border-ink shadow-sm hover:shadow-md"
+                  }`}
+                >
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      setLightboxItem({
+                        kind: "shirt",
+                        title: `#${shirt.number}: ${shirt.name}`,
+                        subtitle: shirt.styleLabel,
+                        price: `${shirt.startingPrice} · ${shirt.priceSub}`,
+                        image: shirt.image,
+                        details: `${shirt.tagline} Customize: ${shirt.personalizable}`,
+                        shirt,
+                      })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setLightboxItem({
+                          kind: "shirt",
+                          title: `#${shirt.number}: ${shirt.name}`,
+                          subtitle: shirt.styleLabel,
+                          price: `${shirt.startingPrice} · ${shirt.priceSub}`,
+                          image: shirt.image,
+                          details: `${shirt.tagline} Customize: ${shirt.personalizable}`,
+                          shirt,
+                        });
+                      }
+                    }}
+                    className="relative bg-[#F7F7F8] p-3 border-b border-border/60 cursor-zoom-in group"
+                  >
+                    <div className="absolute top-2.5 left-2.5 z-10 flex flex-wrap gap-1">
+                      <span className="bg-ink text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">
+                        #{shirt.number}
+                      </span>
+                      {shirt.badge && (
+                        <span className="bg-yellow-brand text-ink text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border border-ink">
+                          {shirt.badge}
+                        </span>
+                      )}
+                    </div>
+                    <span className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 bg-ink/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs group-hover:bg-magenta-brand transition-colors">
+                      <ZoomIn className="w-3 h-3" /> Zoom
+                    </span>
+                    <img
+                      src={shirt.image}
+                      alt={`${shirt.name} — ${shirt.styleLabel} Graduation Shirt`}
+                      className="w-full aspect-square object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div className="p-4 flex-1 flex flex-col">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-magenta-brand block">
+                          {shirt.styleLabel}
+                        </span>
+                        <h3 className="font-display text-lg text-ink leading-tight mt-0.5">
+                          {shirt.name}
+                        </h3>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="text-base font-black text-magenta-brand block leading-none">
+                          {shirt.startingPrice}
+                        </span>
+                        <span className="text-[10px] text-muted-foreground font-semibold">
+                          {shirt.priceSub}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed flex-1">
+                      {shirt.tagline}
+                    </p>
+
+                    <p className="mt-2.5 text-[11px] text-ink/80 bg-muted/60 rounded-lg px-2.5 py-1.5 border border-border">
+                      <strong>Customize:</strong> {shirt.personalizable}
+                    </p>
+
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => handleSelectShirtStyle(shirt)}
+                      className={`mt-3 w-full font-bold border-2 border-ink ${
+                        isSelected
+                          ? "bg-magenta-brand hover:bg-magenta-brand/90 text-white"
+                          : "bg-yellow-brand hover:bg-yellow-brand/90 text-ink shadow-pop"
+                      }`}
+                    >
+                      {isSelected ? "Selected — Customize Below ↓" : `Pick "${shirt.name}"`}
+                    </Button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Transparent Pricing & 5-Shirt Family Bundle Strip */}
+          <div className="mt-10 bg-white rounded-2xl border-2 border-ink p-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 className="font-display text-2xl text-ink">
+                  Graduation Apparel Pricing &amp; Family Bundles
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Available on Gildan 64000, vintage Comfort Colors 1717 (Pepper, Ivory, Bay &amp; more), crewnecks &amp; hoodies. Sizes 2XL+ add $4.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold uppercase tracking-wider bg-magenta-brand/10 text-magenta-brand px-3 py-1 rounded-full">
+                Zero Hidden Fees • Bulk Discounts 12+
+              </span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+              {GRAD_PRICING_TIERS.map((tier) => (
+                <div
+                  key={tier.label}
+                  className={`rounded-xl p-3.5 border-2 flex flex-col justify-between ${
+                    tier.highlight
+                      ? "bg-yellow-brand/25 border-ink shadow-pop"
+                      : "bg-muted/30 border-border"
+                  }`}
+                >
+                  <div className="text-xs font-bold text-ink leading-snug">{tier.label}</div>
+                  <div className="mt-2">
+                    <div className="font-display text-xl text-magenta-brand leading-none">
+                      {tier.price}
+                    </div>
+                    <div className="text-[10px] text-muted-foreground font-semibold mt-1">
+                      {tier.note}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 5 Trending 2027 Color Palettes */}
+          <div className="mt-8 bg-white rounded-2xl border-2 border-ink/15 p-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2">
+                <Palette className="w-5 h-5 text-magenta-brand" />
+                <h3 className="font-display text-xl text-ink">
+                  Trending 2027 Graduation Color Palettes
+                </h3>
+              </div>
+              <span className="text-xs text-muted-foreground">
+                Tap any palette to auto-fill your colors in the quote form (or use your own school colors!)
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {TRENDING_PALETTES.map((pal) => (
+                <button
+                  key={pal.name}
+                  type="button"
+                  onClick={() => {
+                    setColors(`${pal.name} (${pal.label})`);
+                    toast.success(`Selected "${pal.name}" palette!`);
+                  }}
+                  className="text-left p-3 rounded-xl border-2 border-border hover:border-ink bg-muted/20 transition-all group"
+                >
+                  <div className="flex items-center gap-1.5 mb-2">
+                    {pal.colors.map((hex) => (
+                      <span
+                        key={hex}
+                        className="w-6 h-6 rounded-full border border-ink/25 shadow-xs"
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
+                  <div className="font-bold text-xs text-ink group-hover:text-magenta-brand">
+                    {pal.name}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground leading-snug mt-0.5">
+                    {pal.label}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Garment Highlights Row */}
+          <div className="mt-10 grid md:grid-cols-3 gap-6">
             {GRAD_APPAREL_HIGHLIGHTS.map((item) => (
               <div
                 key={item.id}
@@ -790,6 +1228,7 @@ function GraduationPage() {
               <div className="flex flex-wrap gap-2">
                 {[
                   { id: "gildan-64000", label: "Softstyle Tee" },
+                  { id: "comfort-colors-1717", label: "Comfort Colors 1717" },
                   { id: "bella-canvas-3001", label: "Premium Tee" },
                   { id: "gildan-18500", label: "Grad Hoodie" },
                   { id: "gildan-18000", label: "Grad Crewneck" },
@@ -809,7 +1248,12 @@ function GraduationPage() {
                 ))}
               </div>
             </div>
-            <PricingCalculator selectedStyle={calcApparel} />
+            <PricingCalculator
+              key={calcApparel.id}
+              baseCost={calcApparel.baseCost ?? 4.5}
+              productId={calcApparel.id}
+              allowProductSelect={false}
+            />
           </div>
         </div>
       </section>
@@ -1042,14 +1486,65 @@ function GraduationPage() {
               {orderPackage !== "stoles" && (
                 <div className="space-y-4 pt-4 border-t">
                   <Label className="text-sm font-extrabold uppercase tracking-wider text-ink block">
-                    Matching Graduation Apparel
+                    Matching Graduation Apparel (THE GRAD COLLECTION &apos;27)
                   </Label>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-muted/40 p-4 rounded-2xl border">
+                    <div className="flex items-center gap-4">
+                      <img
+                        src={selectedShirtStyle.image}
+                        alt={selectedShirtStyle.name}
+                        className="w-16 h-16 rounded-xl bg-white border object-contain p-1 shrink-0"
+                      />
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-magenta-brand">
+                          Selected Shirt / Hoodie Design
+                        </span>
+                        <div className="font-display text-lg text-ink">
+                          #{selectedShirtStyle.number}: {selectedShirtStyle.name} ({selectedShirtStyle.startingPrice})
+                        </div>
+                        <div className="text-xs text-muted-foreground">{selectedShirtStyle.personalizable}</div>
+                      </div>
+                    </div>
+                    <select
+                      value={selectedShirtStyleId}
+                      onChange={(e) => setSelectedShirtStyleId(e.target.value)}
+                      className="rounded-lg border-2 border-ink/20 bg-white px-3 py-2 text-sm font-semibold"
+                    >
+                      {GRAD_SHIRT_STYLES.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          #{s.number} — {s.name} ({s.styleLabel})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="selectedBlank" className="font-bold">
+                      Preferred Garment Blank or Family Bundle
+                    </Label>
+                    <select
+                      id="selectedBlank"
+                      value={selectedBlank}
+                      onChange={(e) => setSelectedBlank(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    >
+                      <option value="Gildan 64000 Softstyle Tee ($24.99)">Gildan 64000 Softstyle Tee ($24.99)</option>
+                      <option value="Comfort Colors 1717 Vintage Tee ($29.99)">Comfort Colors 1717 Vintage Tee — Pepper / Ivory / Bay ($29.99)</option>
+                      <option value="Personalized Photo Collage / Editorial Tee ($34.99)">Personalized Photo Collage / Editorial Tee ($34.99)</option>
+                      <option value="Front + Oversized Back Streetwear Tee ($39.99)">Front + Oversized Back Streetwear / Tour Tee ($39.99)</option>
+                      <option value="Gildan 18000 Grad Crewneck ($39.99)">Gildan 18000 Grad Crewneck Sweatshirt ($39.99)</option>
+                      <option value="Gildan 18500 Grad Hoodie ($49.99)">Gildan 18500 Grad Hoodie ($49.99)</option>
+                      <option value="5-Shirt Graduation Family Bundle ($109.99)">5-Shirt Graduation Family Squad Bundle ($109.99)</option>
+                    </select>
+                  </div>
+
                   <div className="flex flex-wrap gap-2">
                     {[
                       "Custom Grad Tees",
                       "Senior Class Hoodies",
                       "Grad Crewneck Sweatshirts",
-                      "Proud Mom / Dad / Family Shirts",
+                      "5-Shirt Family Bundle ($109.99)",
                       "Group Size Collector Link (Free)",
                     ].map((item) => {
                       const active = apparelTypes.includes(item);
@@ -1077,7 +1572,7 @@ function GraduationPage() {
                     <Textarea
                       id="apparelQtyNotes"
                       rows={3}
-                      placeholder="e.g., 15 matching family tees (Youth M to 3XL) + 2 senior hoodies with the same grad photo on the front..."
+                      placeholder="e.g., 5-shirt family bundle (Mom L, Dad XL, Sis M, Bro L, Grandma XL) on Comfort Colors Pepper + 1 Senior Hoodie..."
                       value={apparelQtyNotes}
                       onChange={(e) => setApparelQtyNotes(e.target.value)}
                       className="mt-1.5"
@@ -1272,6 +1767,82 @@ function GraduationPage() {
           </div>
         </div>
       </section>
+
+      {/* TAP-TO-ZOOM LIGHTBOX MODAL */}
+      {lightboxItem && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxItem(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxItem.title}
+        >
+          <div
+            className="bg-white rounded-3xl border-2 border-ink shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxItem(null)}
+              aria-label="Close preview"
+              className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-ink text-white hover:bg-magenta-brand flex items-center justify-center shadow-md transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="bg-[#F7F7F8] p-4 sm:p-6 flex items-center justify-center border-b">
+              <img
+                src={lightboxItem.image}
+                alt={lightboxItem.title}
+                className="w-full max-h-[60vh] object-contain rounded-xl"
+              />
+            </div>
+
+            <div className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-magenta-brand">
+                    {lightboxItem.subtitle}
+                  </span>
+                  <h3 className="font-display text-2xl text-ink mt-0.5">{lightboxItem.title}</h3>
+                </div>
+                <span className="text-lg font-black text-magenta-brand">{lightboxItem.price}</span>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                {lightboxItem.details}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button
+                  type="button"
+                  size="lg"
+                  className="flex-1 bg-yellow-brand hover:bg-yellow-brand/90 text-ink font-extrabold border-2 border-ink shadow-pop"
+                  onClick={() => {
+                    const item = lightboxItem;
+                    setLightboxItem(null);
+                    if (item.stole) {
+                      handleSelectStyle(item.stole);
+                    } else if (item.shirt) {
+                      handleSelectShirtStyle(item.shirt);
+                    }
+                  }}
+                >
+                  Customize This {lightboxItem.kind === "stole" ? "Stole / Sash" : "Shirt"} ↓
+                </Button>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="outline"
+                  className="border-2 border-ink font-bold"
+                  onClick={() => setLightboxItem(null)}
+                >
+                  Close
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </SiteLayout>
   );
 }
