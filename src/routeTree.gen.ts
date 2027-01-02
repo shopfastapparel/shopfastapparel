@@ -14,6 +14,7 @@ import { Route as TrackRouteImport } from './routes/track'
 import { Route as TextRouteImport } from './routes/text'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SmsRouteImport } from './routes/sms'
+import { Route as SignatureRouteImport } from './routes/signature'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ReturnsRouteImport } from './routes/returns'
@@ -87,6 +88,11 @@ const TermsRoute = TermsRouteImport.update({
 const SmsRoute = SmsRouteImport.update({
   id: '/sms',
   path: '/sms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignatureRoute = SignatureRouteImport.update({
+  id: '/signature',
+  path: '/signature',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -354,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/returns': typeof ReturnsRoute
   '/reviews': typeof ReviewsRoute
   '/shop': typeof ShopRoute
+  '/signature': typeof SignatureRoute
   '/sms': typeof SmsRoute
   '/terms': typeof TermsRoute
   '/text': typeof TextRoute
@@ -410,6 +417,7 @@ export interface FileRoutesByTo {
   '/returns': typeof ReturnsRoute
   '/reviews': typeof ReviewsRoute
   '/shop': typeof ShopRoute
+  '/signature': typeof SignatureRoute
   '/sms': typeof SmsRoute
   '/terms': typeof TermsRoute
   '/text': typeof TextRoute
@@ -467,6 +475,7 @@ export interface FileRoutesById {
   '/returns': typeof ReturnsRoute
   '/reviews': typeof ReviewsRoute
   '/shop': typeof ShopRoute
+  '/signature': typeof SignatureRoute
   '/sms': typeof SmsRoute
   '/terms': typeof TermsRoute
   '/text': typeof TextRoute
@@ -525,6 +534,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/reviews'
     | '/shop'
+    | '/signature'
     | '/sms'
     | '/terms'
     | '/text'
@@ -581,6 +591,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/reviews'
     | '/shop'
+    | '/signature'
     | '/sms'
     | '/terms'
     | '/text'
@@ -637,6 +648,7 @@ export interface FileRouteTypes {
     | '/returns'
     | '/reviews'
     | '/shop'
+    | '/signature'
     | '/sms'
     | '/terms'
     | '/text'
@@ -694,6 +706,7 @@ export interface RootRouteChildren {
   ReturnsRoute: typeof ReturnsRoute
   ReviewsRoute: typeof ReviewsRoute
   ShopRoute: typeof ShopRoute
+  SignatureRoute: typeof SignatureRoute
   SmsRoute: typeof SmsRoute
   TermsRoute: typeof TermsRoute
   TextRoute: typeof TextRoute
@@ -771,6 +784,13 @@ declare module '@tanstack/react-router' {
       path: '/sms'
       fullPath: '/sms'
       preLoaderRoute: typeof SmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signature': {
+      id: '/signature'
+      path: '/signature'
+      fullPath: '/signature'
+      preLoaderRoute: typeof SignatureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -1134,6 +1154,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReturnsRoute: ReturnsRoute,
   ReviewsRoute: ReviewsRoute,
   ShopRoute: ShopRoute,
+  SignatureRoute: SignatureRoute,
   SmsRoute: SmsRoute,
   TermsRoute: TermsRoute,
   TextRoute: TextRoute,
